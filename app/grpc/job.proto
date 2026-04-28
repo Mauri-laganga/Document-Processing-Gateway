@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+service JobService {
+  rpc CrearJob (JobRequest) returns (JobResponse);
+  rpc ObtenerJob (JobId) returns (JobData);
+  rpc CancelarJob (JobId) returns (JobData);
+  rpc ListarJobs (ListRequest) returns (ListResponse);
+}
+
+message JobRequest {
+  string nombre = 1;
+  string tipo = 2;
+  string contenido = 3;
+  repeated string pipeline_config = 4;
+}
+
+message JobResponse {
+  string job_id = 1;
+}
+
+message JobId {
+  string job_id = 1;
+}
+
+message JobData {
+  string job_id = 1;
+  string estado = 2;
+  string etapa_actual = 3;
+  map<string, string> resultados = 4;
+  string creado_en = 5;
+  string actualizado_en = 6;
+}
+
+message ListRequest {
+  string estado = 1;
+}
+
+message ListResponse {
+  repeated JobData jobs = 1;
+}
